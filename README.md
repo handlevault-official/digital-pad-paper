@@ -1,2 +1,31 @@
-# digital-pad-paper
-Mobile-first digital pad paper studio with school-level presets, paper colors, cut sizes, and localStorage—built for fast typing and clean printing.
+# HandleVault: Digital Pad Paper Studio
+
+![HandleVault Digital Pad Paper Studio Preview](./preview.png)
+<!-- Kung SVG ang gamit mo, palitan lang ng: ./preview.svg -->
+
+A lightweight, 100% client-side web studio for digital pad papers from **Nursery to College**, built for fast typing, color-coded notes, school cut formats, and clean printing.
+
+Part of the **HandleVault** ecosystem — mobile-first micro-tools with zero backend, zero login, and `localStorage` persistence.
+
+## Features
+
+- **Age & School Level Presets:** Tailored layouts for *Nursery–Kinder*, *Elementary / High School*, and *College / Board Review*.
+- **Paper Colors (College & Review Ready):** Warm Cream, Crisp White, Classic Yellow Pad, Matcha Green, Red/Rose Tint, Sky Blue, and Soft Lavender.
+- **Philippine Cut Formats:** Whole Sheet, 1/2 Crosswise, 1/2 Lengthwise, 1/4 Sheet, and 1/8 Sheet with clear size proportions and optional cut guides.
+- **Paper Rulings & Modes:** Wide/nursery guides, grade-school and yellow/legal pad lines, math/grid paper, blank sheets, and numbered quiz/recitation lines.
+- **Typing-First & Offline Friendly:** Direct typing and quick text copy/save powered by `localStorage`, plus `@media print` support for physical sheets.
+
+## Tech Stack
+
+- Single-page static `index.html` (HTML, CSS, vanilla JavaScript)
+- `localStorage` for saving drafts and settings locally in the browser
+- `DM Serif Display` and `DM Sans` (`tabular-nums`) typography
+- Ready for static hosting such as GitHub Pages
+
+## Support HandleVault
+
+Free to use with optional **$1 Ko-fi** support or printable sheet packs as the HandleVault ecosystem grows.
+
+## License
+
+MIT License
