@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>HandleVault: Digital Pad Paper Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F2;--ink:#23201E;--matcha:#5E8B47;--crimson:#A63A46;--muted:#7a736c;--card:#fff;--edge:#e6dfd4;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.page{max-width:720px;margin:0 auto;padding:18px 14px 30px}
+h1{margin:0;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.7rem;color:var(--crimson)}
+.sub{margin:2px 0 14px;color:var(--muted);font-size:.9rem}
+details{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.row>label.t{width:100%;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+button,select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--edge);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on,.sw button.on{border-color:var(--matcha);background:var(--matcha);color:#fff}
+.sw button{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid var(--edge)}
+.sw button.on{border:3px solid var(--matcha);background:inherit}
+.cuts button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;padding:6px 8px;min-width:76px}
+.cuts i{display:block;border:1.5px solid currentColor;border-radius:2px;background:rgba(94,139,71,.12)}
+.chk{display:flex;gap:6px;align-items:center;font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.bar .info{flex:1 1 100%;font-size:.8rem;color:var(--muted)}
+.bar .info.warn{color:var(--crimson);font-weight:700}
+.pri{background:var(--crimson);color:#fff;border-color:var(--crimson);font-weight:700}
+.rv span{font-weight:700}
+#stage{padding:6px 0}
+#wrap{position:relative;max-width:640px;margin:0 auto;padding:0}
+#wrap.marks{padding:14px}
+#wrap.marks::before{content:"✂ cut here";position:absolute;top:-2px;left:16px;font-size:.7rem;color:var(--crimson);background:var(--bg);padding:0 4px}
+#wrap.marks #sheet{outline:2px dashed var(--crimson);outline-offset:6px}
+#sheet{position:relative;width:100%;aspect-ratio:var(--ar);background-color:var(--paper);box-shadow:0 2px 14px rgba(35,32,30,.14);padding:14px 16px 14px 56px;overflow:hidden;
+  font-size:var(--fs);line-height:var(--lh);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#note,#pv{display:block;width:100%;margin:0;padding:0;border:0;outline:0;resize:none;background-color:transparent;color:var(--ink);font:inherit;line-height:var(--lh);min-height:calc(var(--lh) * 3);overflow:hidden;white-space:pre-wrap;word-break:break-word}
+#pv{display:none}
+.q{display:flex;align-items:stretch;height:var(--lh)}
+.q .n{width:40px;margin-left:-48px;margin-right:8px;flex:none;text-align:right;color:var(--crimson);font-weight:700;font-size:min(1em,20px);line-height:var(--lh)}
+.q input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--ink);padding:0}
+.q:focus-within .n{color:var(--matcha)}
+:not(.noguide).r-nursery{background-image:linear-gradient(to bottom,transparent calc(100% - 2px),var(--line) 0),linear-gradient(to bottom,transparent calc(50% - .5px),rgba(166,58,70,.35) calc(50% - .5px),rgba(166,58,70,.35) calc(50% + .5px),transparent 0);background-size:100% var(--lh);background-position:0 14px}
+:not(.noguide).r-inter,:not(.noguide).r-legal{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),var(--line) 0);background-size:100% var(--lh);background-position:0 14px}
+:not(.noguide).r-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:var(--lh) var(--lh);background-position:56px 14px}
+:not(.noguide).r-quiz .q{border-bottom:1px solid var(--line)}
+:not(.noguide).r-inter::before,:not(.noguide).r-legal::before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:2px solid var(--crimson);opacity:.55}
+:not(.noguide).r-legal::before{border-left:4px double var(--crimson)}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cv.live{pointer-events:auto;touch-action:none;cursor:crosshair}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--edge);font-size:.85rem;color:var(--muted);line-height:1.7}
+footer a{color:var(--crimson);font-weight:700}
+.tip{background:var(--card);border:1px dashed var(--matcha);border-radius:12px;padding:10px 12px;margin-bottom:10px;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media print{
+  @page{margin:.25in}
+  html,body{background:#fff}
+  .page{max-width:none;padding:0}
+  h1,.sub,details,.bar,footer,#toast,#note{display:none!important}
+  #pv{display:block}
+  .r-quiz #pv{display:none}
+  #wrap{width:min(var(--win),100%);max-width:none}
+  #sheet{width:100%;aspect-ratio:auto;min-height:min(var(--hin),10.3in);box-shadow:none;overflow:visible;break-inside:auto}
+  #sheet.nopaper{background-color:#fff}
+  #cv{pointer-events:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>HandleVault</h1>
+  <p class="sub">Digital Pad Paper Studio · Nursery to College · type first, print after</p>
+  <details open>
+    <summary>Paper settings</summary>
+    <div class="row"><label class="t">Level</label><div id="lv" class="row" style="margin:0"></div></div>
+    <div class="row"><label class="t">Paper color</label><div id="pc" class="row sw" style="margin:0"></div></div>
+    <div class="row"><label class="t">Cut (short bond 8.5×11 in)</label><div id="ct" class="row cuts" style="margin:0"></div></div>
+    <div class="row"><label class="t">Ruling</label><select id="rl" aria-label="Ruling"></select>
+      <select id="qn" aria-label="Quiz lines"><option>10</option><option>20</option><option>30</option><option>50</option></select></div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="gd"> Guide lines</label>
+      <label class="chk"><input type="checkbox" id="mk"> Cut / trim marks</label>
+      <label class="chk"><input type="checkbox" id="ppc"> Print paper color</label>
+      <label class="chk"><input type="checkbox" id="dr"> Draw (optional)</label>
+      <button id="dc" hidden>Clear drawing</button>
+    </div>
+    <div class="row rv" id="rv" hidden><label class="t">Review tools (College / Board Review)</label>
+      <button data-m="★" style="color:#B88A00">★ Key term</button><button data-m="✗" style="color:var(--crimson)">✗ Review again</button>
+      <button data-m="✓" style="color:var(--matcha)">✓ Mastered</button><button data-m="?">? Clarify</button>
+      <div id="rs" style="width:100%;font-size:.85rem"></div></div>
+  </details>
+  <div class="bar">
+    <button class="pri" id="cp">Copy Text</button><button id="pr">Print</button>
+    <button id="cl">Clear sheet</button><button id="rs2">Reset all</button>
+    <div class="info" id="info"></div>
+  </div>
+  <div id="stage"><div id="wrap"><div id="sheet"><div id="body"></div><div id="pv"></div><canvas id="cv"></canvas></div></div></div>
+  <footer>
+    <div class="tip">☕ Optional: <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">$1 Ko-fi Tip / Printable Pad Pack</a> (pad pack coming soon)</div>
+    <b>HandleVault</b> · More micro-studios:
+    <a href="https://handlevault-official.github.io/crisp-suite-site/" target="_blank" rel="noopener">Crisp Suite</a> ·
+    <a href="https://handlevault-official.github.io/KuryenteCheck/" target="_blank" rel="noopener">Kuryente Check</a><br>
+    Saved only on this device. No login, no data collected.
+  </footer>
+</div>
+<div id="toast"></div>
+<script>
+const $ = id => document.getElementById(id), KEY = "hv-pad-v1";
+const LVL = {
+  nk: { n: "Nursery–Kinder", lh: 60, fs: 30, rule: "nursery" },
+  es: { n: "Elementary / High School", lh: 34, fs: 18, rule: "inter" },
+  col: { n: "College / Board Review", lh: 28, fs: 16, rule: "legal" }
+};
+const CUTS = { whole: [8.5, 11, "Whole Sheet"], hc: [8.5, 5.5, "1/2 Crosswise"], hl: [4.25, 11, "1/2 Lengthwise"], q: [4.25, 5.5, "1/4 Sheet"], e: [4.25, 2.75, "1/8 Sheet"] };
+const COLORS = [["Warm Cream", "#FBF1DC"], ["Crisp White", "#FFFFFF"], ["Classic Yellow Pad", "#FFF2A6"], ["Matcha Green", "#E4EFD8"], ["Red/Rose Tint", "#F9DFE1"], ["Sky Blue", "#DDEBF8"], ["Soft Lavender", "#E9E2F5"]];
+const RULES = [["nursery", "Wide / Nursery (baseline guide)"], ["inter", "Intermediate / Grade school"], ["legal", "Yellow / Legal pad"], ["grid", "Grid / Math graph"], ["blank", "Blank"], ["quiz", "Numbered quiz lines"]];
+const DEF = { lv: "es", color: 0, cut: "whole", rule: "inter", count: 20, marks: false, guide: true, ppc: false, text: "", quiz: [] };
+let st = Object.assign({}, DEF), cur = null, timer;
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+if (!LVL[st.lv]) st.lv = DEF.lv; if (!CUTS[st.cut]) st.cut = DEF.cut; if (!COLORS[st.color]) st.color = 0;
+if (!RULES.some(r => r[0] === st.rule)) st.rule = DEF.rule; if (![10, 20, 30, 50].includes(+st.count)) st.count = 20;
+if (!Array.isArray(st.quiz)) st.quiz = []; st.text = String(st.text || "");
+
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
+function save(){ clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { toast("Couldn’t save on this device"); } }, 300); }
+const armT = {};
+function armed(id, btn, label){
+  if (armT[id]){ clearTimeout(armT[id].t); btn.textContent = armT[id].o; delete armT[id]; return true; }
+  armT[id] = { o: btn.textContent, t: setTimeout(() => { btn.textContent = armT[id].o; delete armT[id]; }, 3000) };
+  btn.textContent = label; return false;
+}
+const lhNow = () => st.rule === "nursery" ? Math.max(LVL[st.lv].lh, 56) : st.rule === "grid" ? 28 : LVL[st.lv].lh;
+
+function controls(){
+  const mk = (box, items, isOn, pick, fill) => { box.innerHTML = ""; items.forEach(it => { const b = document.createElement("button"); fill(b, it); b.className = (b.className || "") + (isOn(it) ? " on" : ""); b.onclick = () => pick(it); box.appendChild(b); }); };
+  mk($("lv"), Object.keys(LVL), k => k === st.lv, k => { st.lv = k; if (st.rule !== "quiz") st.rule = LVL[k].rule; refresh(true); }, (b, k) => { b.textContent = LVL[k].n; });
+  mk($("pc"), COLORS.map((c, i) => i), i => i === st.color, i => { st.color = i; refresh(); }, (b, i) => { b.style.background = COLORS[i][1]; b.title = COLORS[i][0]; b.setAttribute("aria-label", COLORS[i][0]); });
+  mk($("ct"), Object.keys(CUTS), k => k === st.cut, k => { st.cut = k; refresh(); }, (b, k) => {
+    const [w, h, n] = CUTS[k], s = 26 / Math.max(w, h);
+    b.innerHTML = '<i style="width:' + (w * s * 1.6).toFixed(1) + 'px;height:' + (h * s * 1.6).toFixed(1) + 'px"></i><span>' + n + '</span><span>' + w + "×" + h + " in</span>";
+  });
+  const rl = $("rl"); if (!rl.options.length) RULES.forEach(r => rl.add(new Option(r[1], r[0])));
+  rl.value = st.rule; $("qn").value = st.count; $("qn").hidden = st.rule !== "quiz";
+  $("gd").checked = st.guide; $("mk").checked = st.marks; $("ppc").checked = st.ppc; $("rv").hidden = st.lv !== "col";
+}
+function sheet(){
+  const [w, h] = CUTS[st.cut], lh = lhNow(), s = $("sheet").style, yp = st.color === 2;
+  s.setProperty("--paper", COLORS[st.color][1]); s.setProperty("--lh", lh + "px"); s.setProperty("--fs", LVL[st.lv].fs + "px");
+  s.setProperty("--ar", w + "/" + h); s.setProperty("--line", yp ? "rgba(70,120,180,.5)" : "rgba(35,32,30,.22)");
+  document.documentElement.style.setProperty("--win", w + "in"); document.documentElement.style.setProperty("--hin", h + "in");
+  $("sheet").className = "r-" + st.rule + (st.guide ? "" : " noguide") + (st.ppc ? "" : " nopaper");
+  $("wrap").classList.toggle("marks", st.marks);
+}
+function grow(){ const ta = $("note"); if (ta){ ta.style.height = "auto"; ta.style.height = Math.max(ta.scrollHeight, lhNow() * 3) + "px"; } }
+function body(){
+  const b = $("body"); b.innerHTML = "";
+  if (st.rule === "quiz"){
+    for (let i = 0; i < st.count; i++){
+      const r = document.createElement("div"); r.className = "q";
+      const n = document.createElement("span"); n.className = "n"; n.textContent = (i + 1) + ".";
+      const inp = document.createElement("input"); inp.type = "text"; inp.value = st.quiz[i] || ""; inp.dataset.i = i; inp.autocomplete = "off"; inp.setAttribute("enterkeyhint", "next");
+      r.append(n, inp); b.appendChild(r);
+    }
+  } else {
+    const ta = document.createElement("textarea"); ta.id = "note"; ta.value = st.text; ta.placeholder = "Type here…"; b.appendChild(ta);
+  }
+  $("pv").textContent = st.text; cur = null; setTimeout(grow, 0);
+}
+function lines(){ return st.rule === "quiz" ? st.quiz.slice(0, st.count) : st.text.split("\n"); }
+function stats(){
+  const [w, h] = CUTS[st.cut], lh = lhNow(), cap = Math.max(1, Math.floor((h * 96 - 28) / lh));
+  const ta = $("note"), used = st.rule === "quiz" ? st.count : Math.max(1, Math.round((ta ? ta.scrollHeight : 0) / lh));
+  const i = $("info"); i.className = "info" + (used > cap ? " warn" : "");
+  i.textContent = CUTS[st.cut][2] + " · " + w + "×" + h + " in · about " + cap + " lines fit at print size · using " + used + (used > cap ? " (too long for this cut: choose a bigger cut or fewer lines)" : "");
+  const L = lines(), c = m => L.filter(x => (x || "").trim().startsWith(m)).length;
+  $("rs").innerHTML = '<span style="color:#B88A00">★ ' + c("★") + '</span> · <span style="color:var(--crimson)">✗ ' + c("✗") + '</span> · <span style="color:var(--matcha)">✓ ' + c("✓") + "</span> · ? " + c("?");
+}
+function refresh(full){ controls(); sheet(); if (full || true) body(); stats(); save(); drawSize(); }
+
+$("body").addEventListener("input", e => {
+  if (e.target.id === "note"){ st.text = e.target.value; $("pv").textContent = st.text; grow(); }
+  else if (e.target.dataset.i !== undefined) st.quiz[+e.target.dataset.i] = e.target.value;
+  stats(); save();
+});
+$("body").addEventListener("focusin", e => { cur = e.target; });
+$("body").addEventListener("keydown", e => {
+  const i = e.target.dataset && e.target.dataset.i; if (i === undefined) return;
+  const go = d => { const n = $("body").querySelector('input[data-i="' + (+i + d) + '"]'); if (n){ e.preventDefault(); n.focus(); } };
+  if (e.key === "Enter" || e.key === "ArrowDown") go(1); else if (e.key === "ArrowUp") go(-1);
+});
+$("rl").onchange = e => { st.rule = e.target.value; refresh(); };
+$("qn").onchange = e => { st.count = +e.target.value; refresh(); };
+$("gd").onchange = e => { st.guide = e.target.checked; refresh(); };
+$("mk").onchange = e => { st.marks = e.target.checked; refresh(); };
+$("ppc").onchange = e => { st.ppc = e.target.checked; refresh(); };
+document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+  const m = b.dataset.m, el = cur && $("body").contains(cur) ? cur : $("body").querySelector("textarea,input"); if (!el) return;
+  if (el.id === "note"){
+    const v = el.value, p = el.selectionStart, s = v.lastIndexOf("\n", p - 1) + 1;
+    el.value = v.startsWith(m + " ", s) ? v.slice(0, s) + v.slice(s + 2) : v.slice(0, s) + m + " " + v.slice(s);
+    st.text = el.value; $("pv").textContent = st.text; grow();
+  } else {
+    const k = +el.dataset.i; let v = el.value; v = v.startsWith(m + " ") ? v.slice(2) : m + " " + v; el.value = v; st.quiz[k] = v;
+  }
+  el.focus(); stats(); save();
+});
+async function copyText(){
+  const t = st.rule === "quiz" ? st.quiz.slice(0, st.count).map((v, i) => (i + 1) + ". " + (v || "")).join("\n") : st.text;
+  if (!t.trim()) return toast("Nothing to copy yet");
+  try { await navigator.clipboard.writeText(t); toast("Copied ✓"); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove();
+    toast(ok ? "Copied ✓" : "Couldn’t copy here. Select the text and copy it.");
+  }
+}
+$("cp").onclick = copyText;
+$("pr").onclick = () => { try { window.print(); } catch (e) {} };
+$("cl").onclick = () => { if (!armed("cl", $("cl"), "Sure? Tap again")) return; st.text = ""; st.quiz = []; refresh(); toast("Sheet cleared"); };
+$("rs2").onclick = () => { if (!armed("rs2", $("rs2"), "Sure? Tap again")) return; st = Object.assign({}, DEF); refresh(); toast("Reset to defaults"); };
+
+/* Optional drawing (secondary, not saved) */
+const cv = $("cv"), g = cv.getContext("2d"); let drawing = false;
+function drawSize(){ const r = $("sheet").getBoundingClientRect(), d = window.devicePixelRatio || 1; if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)){ cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); } }
+$("dr").onchange = e => { cv.classList.toggle("live", e.target.checked); $("dc").hidden = !e.target.checked; if (e.target.checked){ drawSize(); toast("Drawing isn’t saved. Print or screenshot it."); } };
+$("dc").onclick = () => g.clearRect(0, 0, cv.width, cv.height);
+const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+cv.addEventListener("pointerdown", e => { if (!cv.classList.contains("live")) return; drawing = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); g.beginPath(); g.moveTo(x, y); g.lineWidth = 2.5 * (window.devicePixelRatio || 1); g.lineCap = "round"; g.strokeStyle = "#A63A46"; });
+cv.addEventListener("pointermove", e => { if (!drawing) return; const [x, y] = pt(e); g.lineTo(x, y); g.stroke(); });
+["pointerup", "pointercancel"].forEach(n => cv.addEventListener(n, () => { drawing = false; }));
+window.addEventListener("resize", drawSize);
+
+refresh(true);
+</script>
+</body>
+</html>
