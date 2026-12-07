@@ -5,39 +5,53 @@ const OUT_DIR = path.join(__dirname, "printable-packs");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const PALETTES = {
+  cream: {
+    name: "Warm Cream",
+    bg: "#FBF1DC",
+    line: "#DDD3C2",
+    margin: "#A63A46",
+    ink: "#23201E",
+  },
+  white: {
+    name: "Crisp White",
+    bg: "#FFFFFF",
+    line: "#D6D1C7",
+    margin: "#A63A46",
+    ink: "#23201E",
+  },
   yellow: {
     name: "Classic Yellow Pad",
-    bg: "#FFF4B8",
-    line: "#D7C36A",
+    bg: "#FFF2A6",
+    line: "#5B84B1",
     margin: "#C84B55",
     ink: "#23201E",
   },
   matcha: {
     name: "Matcha Green",
-    bg: "#E9F3E4",
+    bg: "#E4EFD8",
     line: "#B8CEAE",
     margin: "#5E8B47",
     ink: "#23201E",
   },
-  cream: {
-    name: "Warm Cream",
-    bg: "#FAF7F2",
-    line: "#DDD3C2",
+  rose: {
+    name: "Red/Rose Tint",
+    bg: "#F9DFE1",
+    line: "#DFB8BC",
     margin: "#A63A46",
-    ink: "#23201E",
-  },
-  lavender: {
-    name: "Soft Lavender",
-    bg: "#EFEAF8",
-    line: "#C8BCE2",
-    margin: "#7B61A8",
     ink: "#23201E",
   },
   blue: {
     name: "Sky Blue",
-    bg: "#E7F1FA",
-    line: "#B7D2EA",
+    bg: "#DDEBF8",
+    line: "#B2C9E0",
     margin: "#3B6E9C",
+    ink: "#23201E",
+  },
+  lavender: {
+    name: "Soft Lavender",
+    bg: "#E9E2F5",
+    line: "#C8BCE2",
+    margin: "#7B61A8",
     ink: "#23201E",
   },
 };
@@ -83,15 +97,22 @@ const PACKS = [
   {
     file: "eighth-sheet-flash-notes.svg",
     title: "1/8 Sheet — Recitation / Flash Slip",
-    color: "matcha",
+    color: "rose",
     mode: "lines",
     cutGuide: true,
+  },
+  {
+    file: "whole-sheet-crisp-white.svg",
+    title: "Whole Sheet — Crisp White",
+    color: "white",
+    mode: "lines",
+    cutGuide: false,
   },
 ];
 
 function renderSheetSVG(pack) {
   const palette = PALETTES[pack.color] || PALETTES.cream;
-  const width = 794;  // ~A4/Letter screen width at 96dpi
+  const width = 794;
   const height = 1123;
 
   let bodyContent = "";
