@@ -28,7 +28,7 @@ Individual printable sheets are organized inside `printable-packs/` across all *
 ---
 
 
-## Printable Packs (105 Sheets)
+## Printable Packs (287 Sheets)
 Stored inside printable-packs/ across all 7 colors, 5 cut formats, and 3 rulings (Lined, Graph, Blank):
 Whole Sheet (No Cut Guide
 
