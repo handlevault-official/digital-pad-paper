@@ -1,6 +1,13 @@
-' # HandleVault: Digital Pad Paper Studio
+<div align="center">
 
-![HandleVault Digital Pad Paper Studio Banner](./pad-paper-studio-banner.svg)
+<img src="./assets/pad-paper-studio-banner.svg" alt="HandleVault Digital Pad Paper Studio Banner" width="100%" />
+
+# HandleVault Digital Pad Paper Studio
+
+
+**[Open Live View](https://handlevault-official.github.io/digital-pad-paper/)** — `handlevault-official.github.io/digital-pad-paper/`
+
+</div>
 
 A lightweight, 100% client-side web studio for digital pad papers from **Nursery to College**, built for fast typing, color-coded notes, school cut formats, and clean printing.
 
