@@ -1,7 +1,6 @@
-# HandleVault: Digital Pad Paper Studio
+' # HandleVault: Digital Pad Paper Studio
 
-![HandleVault Digital Pad Paper Studio Preview](./preview.png)
-<!-- Kung SVG ang gamit mo, palitan lang ng: ./preview.svg -->
+![HandleVault Digital Pad Paper Studio Banner](./pad-paper-studio-banner.svg)
 
 A lightweight, 100% client-side web studio for digital pad papers from **Nursery to College**, built for fast typing, color-coded notes, school cut formats, and clean printing.
 
