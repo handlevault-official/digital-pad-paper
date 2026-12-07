@@ -1,0 +1,32 @@
+cat << 'EOF' > .gitignore
+# OS & system files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, temporary & local scratch files
+*.log
+*.tmp
+*.temp
+*.bak
+.cache/
+
+# Dependencies & build folders (kung sakaling magdagdag ng tooling sa hinaharap)
+node_modules/
+dist/
+build/
+
+# Local environment files
+.env
+.env.local
+.env.*.local
+EOF
